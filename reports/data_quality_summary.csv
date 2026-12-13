@@ -1,0 +1,16 @@
+﻿check,affected_rows
+missing_case_id,0
+missing_report_received_date,0
+missing_event_onset_date,21
+missing_age,29
+missing_suspect_product,16
+missing_adverse_event,13
+missing_reported_seriousness,10
+missing_reporter_type,11
+missing_narrative,0
+invalid_received_date,0
+invalid_onset_date,0
+onset_after_received,12
+invalid_age,0
+duplicate_case_id,0
+invalid_seriousness_value,0
