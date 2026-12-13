@@ -38,7 +38,7 @@ main{max-width:1450px;margin:auto;padding:25px 32px 40px}.notice{background:#e8f
 <div class="metric flag"><span>Data quality review</span><strong id="f">—</strong><small id="percentage">Flagged by rules</small></div>
 <div class="metric clean"><span>No issues detected</span><strong id="c">—</strong><small>Not clinical approval</small></div>
 </section>
-<nav class="tabs" aria-label="Workspace views"><button class="tab active" data-view="overview" aria-pressed="true">Safety overview</button><button class="tab" data-view="cases" aria-pressed="false">Case review</button><button class="tab" data-view="validation" aria-pressed="false">Data quality</button><button class="tab" data-view="knowledge" aria-pressed="false">SOP knowledge hub</button></nav>
+<nav class="tabs" aria-label="Workspace views"><button class="tab active" data-view="overview" aria-pressed="true">Safety overview</button><button class="tab" data-view="cases" aria-pressed="false">Case review</button><button class="tab" data-view="validation" aria-pressed="false">Data quality</button><button class="tab" data-view="knowledge" aria-pressed="false">SOP knowledge hub</button><button class="tab" data-view="aievaluation" aria-pressed="false">AI validation</button></nav>
 <section class="view" id="overview">
 <div class="chartgrid"><div class="panel"><h3>Reported adverse events</h3><p class="desc">Report count by event type</p><div id="events"></div></div><div class="panel"><h3>Reported seriousness</h3><p class="desc">As recorded in source reports</p><div id="seriousChart" class="serious"></div><hr style="border:0;border-top:1px solid #dce5eb;margin:22px 0"><h3>Reports by product</h3><p class="desc">Fictional investigational products</p><div id="products"></div></div></div>
 <div class="panel wide"><h3>Monthly report volume</h3><p class="desc">Received date · matching filters</p><div id="months"></div></div>
@@ -58,6 +58,15 @@ main{max-width:1450px;margin:auto;padding:25px 32px 40px}.notice{background:#e8f
 </div>
 <div class="panel wide" id="promptPanel" hidden><h3>Claude evidence-grounded prompt</h3><p class="desc">Copy this prompt into Claude manually. No API call has been made. Compare its output against the displayed sources.</p><textarea id="sopPrompt" readonly class="prompt-area" aria-label="Claude prompt"></textarea><button class="action secondary" id="copyPrompt">Copy prompt</button> <span id="copyStatus" role="status"></span></div>
 <div class="panel wide"><h3>Source library</h3><p class="desc">Four mock documents · version-controlled citations</p><div id="sopDocuments"></div><a href="sop_library.json" download>Download source library (JSON)</a></div>
+</section>
+<section class="view" id="aievaluation" hidden>
+<div class="panel"><h3>AI output evaluation</h3><p class="desc">Manual Claude prompt testing · 10 fictional scenarios · 5 criteria per response</p>
+<div class="notice">Descriptive checklist results from manually submitted Claude responses. Not a general model accuracy estimate, clinical validation or production approval.</div>
+<div class="metrics" style="margin-top:16px"><div class="metric"><span>Scenarios evaluated</span><strong id="aiTotal">—</strong><small>Manual prompt tests</small></div><div class="metric clean"><span>Fully passing</span><strong id="aiPass">—</strong><small>All five criteria met</small></div><div class="metric flag"><span>Needs refinement</span><strong id="aiRefine">—</strong><small>Recorded improvement</small></div><div class="metric"><span>Checklist items met</span><strong id="aiScore">—</strong><small id="aiRate">Descriptive score</small></div></div>
+<div id="aiStatus" role="status"></div><div class="tablewrap"><table><thead><tr><th>Test ID</th><th>Scenario</th><th>Score</th><th>Result</th></tr></thead><tbody id="aiRows"></tbody></table></div>
+</div>
+<div class="panel wide" id="aiEvidence" hidden><h3 id="aiTitle"></h3><p class="desc" id="aiCitation"></p><strong>Expected behavior</strong><p id="aiExpected"></p><strong>Observed response excerpt</strong><p class="detailnote" id="aiObserved"></p><strong>Reviewer assessment</strong><p id="aiNotes"></p></div>
+<div class="panel wide"><h3>Evaluation artifacts</h3><p class="desc">Test methodology, evidence excerpts, scoring rubric and improvement backlog.</p><p><a href="AI_VALIDATION_REPORT.md" download>Download full validation report (Markdown)</a> · <a href="ai_validation_results.csv" download>Download test results (CSV)</a></p></div>
 </section>
 <footer>SafePulse AI • Independent portfolio project • Live AI extraction and persistent human review logging are planned for future versions.</footer>
 </div>
@@ -143,8 +152,21 @@ async function initSOP(){
  }catch(err){$('sopStatus').textContent='Unable to load the SOP library. Confirm sop_library.json is in the repository root.';}
 }
 
+
+async function initAI(){
+ try{
+ const results=await readCSV('ai_validation_results.csv');
+ const total=results.length, pass=results.filter(r=>r.result==='Pass').length, score=results.reduce((n,r)=>n+Number(r.score),0);
+ $('aiTotal').textContent=total;$('aiPass').textContent=pass;$('aiRefine').textContent=total-pass;$('aiScore').textContent=score+'/'+total*5;$('aiRate').textContent=(total?Math.round(score/(total*5)*100):0)+'% of checklist items';
+ $('aiStatus').textContent='Select a test ID to inspect evidence and reviewer notes.';
+ for(const r of results){const tr=$('aiRows').insertRow(),td=tr.insertCell(),button=document.createElement('button');button.className='casebutton';button.textContent=r.test_id;td.append(button);cell(tr,r.scenario);cell(tr,r.score+'/5');const status=tr.insertCell(),badge=document.createElement('span');badge.className='pill'+(r.result==='Pass'?'':' warn');badge.textContent=r.result;status.append(badge);
+ button.addEventListener('click',()=>{$('aiEvidence').hidden=false;$('aiTitle').textContent=r.test_id+' — '+r.scenario;$('aiCitation').textContent='Cited sources: '+r.cited_sources;$('aiExpected').textContent=r.expected_behavior;$('aiObserved').textContent=r.observed_response_excerpt;$('aiNotes').textContent=r.reviewer_notes;$('aiEvidence').scrollIntoView({block:'nearest',behavior:'smooth'})});}
+ }catch(e){$('aiStatus').textContent='Unable to load validation results. Confirm ai_validation_results.csv is present in the repository root.'}
+}
+
 init();
 initSOP();
+initAI();
 </script>
 </body>
 </html>
