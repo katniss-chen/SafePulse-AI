@@ -1,0 +1,81 @@
+{
+  "scope": "Fictional training procedures created for SafePulse AI. Not AbbVie procedures, regulatory requirements, medical advice or a validated pharmacovigilance system.",
+  "documents": [
+    {
+      "id": "DEMO-SOP-01",
+      "title": "Case Intake and Data Quality",
+      "version": "1.0",
+      "sections": [
+        {
+          "section": "1.1",
+          "heading": "Incomplete source report",
+          "keywords": ["missing", "incomplete", "blank", "age", "product", "date", "reporter", "follow-up", "follow up", "data quality"],
+          "text": "Retain the original synthetic report. Flag missing or invalid project-defined fields, document the discrepancy and route the case to the mock intake reviewer for source clarification. Never fabricate a missing value. A data-quality pass does not establish clinical completeness or approval."
+        },
+        {
+          "section": "1.2",
+          "heading": "Chronology and duplicate review",
+          "keywords": ["chronology", "onset", "received", "duplicate", "date", "timeline", "identifier"],
+          "text": "Flag an event onset date after the report receipt date and potentially duplicate case identifiers for manual verification. Preserve both original records and record the reviewer decision before any correction or consolidation."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-SOP-02",
+      "title": "Safety Triage and Escalation",
+      "version": "1.0",
+      "sections": [
+        {
+          "section": "2.1",
+          "heading": "Reported seriousness",
+          "keywords": ["serious", "seriousness", "hospitalization", "hospitalisation", "death", "unknown", "severity", "escalation"],
+          "text": "Preserve source-reported seriousness separately from symptom severity. Route reports marked serious or with uncertain seriousness to the mock safety reviewer for prioritization. The prototype does not determine medical seriousness, causality, reportability or regulatory deadlines."
+        },
+        {
+          "section": "2.2",
+          "heading": "Event review and safety flags",
+          "keywords": ["abdominal pain", "pancreatitis", "dehydration", "hypoglycemia", "vomiting", "event", "signal", "risk"],
+          "text": "Retain the original event wording. The simulation may mark selected event terms as candidates for human review. A term match is not a diagnosis, a confirmed safety signal or evidence of a causal relationship with a product. Forward the source report to the mock safety reviewer."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-SOP-03",
+      "title": "Responsible AI and Human Review",
+      "version": "1.0",
+      "sections": [
+        {
+          "section": "3.1",
+          "heading": "AI output verification",
+          "keywords": ["ai", "claude", "copilot", "hallucination", "citation", "source", "accuracy", "verify", "validation"],
+          "text": "Use only fictional case information and the supplied demonstration SOP excerpts. Compare every extracted fact with the source narrative and verify every cited section. Label missing or unsupported information as unknown. Do not accept invented findings, procedures, deadlines or citations."
+        },
+        {
+          "section": "3.2",
+          "heading": "Human approval and audit record",
+          "keywords": ["approve", "approval", "override", "human", "review", "audit", "decision", "signoff", "sign-off"],
+          "text": "A human reviewer must confirm the source information, data-quality flags and relevant SOP citations before selecting approve, correct or request clarification in the simulation. Record the reviewer label, timestamp, decision and rationale. No automated case closure is permitted."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-SOP-04",
+      "title": "Knowledge Sharing and Case Handoff",
+      "version": "1.0",
+      "sections": [
+        {
+          "section": "4.1",
+          "heading": "Cross-functional handoff",
+          "keywords": ["handoff", "hand-off", "collaboration", "team", "pst", "summary", "export", "notification", "share"],
+          "text": "Prepare a concise mock handoff containing the case identifier, source-reported event and seriousness, flagged data-quality issues, relevant SOP citations, reviewer status and remaining questions. Send only reviewed simulation outputs to the designated mock recipient; never send real patient information."
+        },
+        {
+          "section": "4.2",
+          "heading": "Knowledge version and change control",
+          "keywords": ["version", "document", "change", "update", "knowledge", "sop", "governance"],
+          "text": "Include document ID, version and section ID in every knowledge citation. When a demonstration procedure changes, preserve the earlier version and review the effects on retrieval tests and downstream handoffs before adopting the new version."
+        }
+      ]
+    }
+  ]
+}
