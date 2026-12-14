@@ -17,6 +17,16 @@ main{max-width:1450px;margin:auto;padding:25px 32px 40px}.notice{background:#e8f
 @media(max-width:480px){main{padding:12px}.top{padding:14px}.top small{display:none}.filters{grid-template-columns:1fr}.metric{padding:13px}.metric strong{font-size:25px}.barrow{grid-template-columns:110px 1fr 29px}.tab{padding:9px}.panel{padding:13px}}
 .knowledge-search{display:flex;gap:10px;align-items:end;margin-bottom:12px}.knowledge-search>div{flex:1}.example-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.example-row button{background:#edf5f5;border:1px solid #c8dcdd;color:#176b70;border-radius:5px;padding:6px 9px;font-size:12px}.sop-card{padding:15px 0;border-top:1px solid var(--line)}.sop-citation{font-size:12px;color:var(--teal);font-weight:700}.sop-card h4{margin:3px 0 6px;font-size:15px}.sop-card p{margin:0 0 7px}.prompt-area{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);background:#f6f9fa;border-radius:6px;padding:12px;font:13px/1.5 ui-monospace,monospace;color:var(--ink)}@media(max-width:480px){.knowledge-search{flex-direction:column;align-items:stretch}}
 .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.review-form{display:grid;gap:12px}.review-form textarea{width:100%;min-height:92px;resize:vertical;border:1px solid #c9d6de;border-radius:6px;padding:10px;font:inherit}.checkline{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px;font-weight:500;margin:8px 0}.checkline input{width:auto;margin-top:4px;accent-color:var(--teal)}.source-list{border:1px solid var(--line);border-radius:6px;padding:8px 12px;max-height:240px;overflow:auto}.review-actions{display:flex;gap:9px;flex-wrap:wrap}.action:disabled{opacity:.5;cursor:not-allowed}.review-summary{margin:12px 0}.review-summary dt{color:var(--muted);font-size:12px;font-weight:650}.review-summary dd{margin:0 0 10px;overflow-wrap:anywhere}@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+
+.evidence-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.evidence-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px}
+.evidence-hero h3{font-size:22px;margin:0 0 5px}.evidence-hero p{margin:0;color:var(--muted)}
+.evidence-preview{display:block;width:100%;max-height:300px;object-fit:contain;background:#f3f6f9;border:1px solid var(--line);border-radius:7px;margin:14px 0}
+.evidence-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.evidence-links a{text-decoration:none}
+.evidence-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.evidence-stat{padding:12px;background:#f3f6f9;border-radius:7px}.evidence-stat strong{display:block;font-size:24px;color:var(--teal)}.evidence-stat small{color:var(--muted)}
+.evidence-table{margin-top:14px}.evidence-table td:last-child{font-weight:650;color:#176b70}
+@media(max-width:900px){.evidence-grid{grid-template-columns:1fr}.evidence-hero{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -39,7 +49,7 @@ main{max-width:1450px;margin:auto;padding:25px 32px 40px}.notice{background:#e8f
 <div class="metric flag"><span>Data quality review</span><strong id="f">—</strong><small id="percentage">Flagged by rules</small></div>
 <div class="metric clean"><span>No issues detected</span><strong id="c">—</strong><small>Not clinical approval</small></div>
 </section>
-<nav class="tabs" aria-label="Workspace views"><button class="tab active" data-view="overview" aria-pressed="true">Safety overview</button><button class="tab" data-view="cases" aria-pressed="false">Case review</button><button class="tab" data-view="validation" aria-pressed="false">Data quality</button><button class="tab" data-view="knowledge" aria-pressed="false">SOP knowledge hub</button><button class="tab" data-view="aievaluation" aria-pressed="false">AI validation</button><button class="tab" data-view="humanreview" aria-pressed="false">Human review</button></nav>
+<nav class="tabs" aria-label="Workspace views"><button class="tab active" data-view="overview" aria-pressed="true">Safety overview</button><button class="tab" data-view="cases" aria-pressed="false">Case review</button><button class="tab" data-view="validation" aria-pressed="false">Data quality</button><button class="tab" data-view="knowledge" aria-pressed="false">SOP knowledge hub</button><button class="tab" data-view="aievaluation" aria-pressed="false">AI validation</button><button class="tab" data-view="humanreview" aria-pressed="false">Human review</button><button class="tab" data-view="portfolio" aria-pressed="false">Portfolio evidence</button></nav>
 <section class="view" id="overview">
 <div class="chartgrid"><div class="panel"><h3>Reported adverse events</h3><p class="desc">Report count by event type</p><div id="events"></div></div><div class="panel"><h3>Reported seriousness</h3><p class="desc">As recorded in source reports</p><div id="seriousChart" class="serious"></div><hr style="border:0;border-top:1px solid #dce5eb;margin:22px 0"><h3>Reports by product</h3><p class="desc">Fictional investigational products</p><div id="products"></div></div></div>
 <div class="panel wide"><h3>Monthly report volume</h3><p class="desc">Received date · matching filters</p><div id="months"></div></div>
@@ -94,7 +104,50 @@ main{max-width:1450px;margin:auto;padding:25px 32px 40px}.notice{background:#e8f
 </form></div></div>
 <div class="panel wide"><h3>Local audit trail</h3><p class="desc" id="auditInfo">Review decisions are appended and preserved in this browser between visits.</p><div class="review-actions"><button class="action secondary" id="exportAudit" disabled>Export audit log (CSV)</button></div><div class="tablewrap"><table><thead><tr><th>UTC timestamp</th><th>Case ID</th><th>Reviewer label</th><th>Decision</th><th>SOP evidence</th><th>Rationale</th></tr></thead><tbody id="auditRows"></tbody></table></div><p class="desc">No records are transmitted. Export a copy for portfolio demonstration. Browser storage can be cleared or modified and is not a regulated audit trail.</p></div>
 </section>
-<footer>SafePulse AI • Independent portfolio project • Live AI inference and shared authenticated review are not implemented.</footer>
+
+<section class="view" id="portfolio" hidden>
+<div class="panel evidence-hero">
+<div><h3>Implementation &amp; validation evidence</h3><p>Yi-Ting (Katniss) Chen, RN · Health Informatics</p><p>Independent educational proof of concept for patient safety analytics and responsible workflow automation.</p></div>
+<a class="action secondary" href="https://github.com/katniss-chen/SafePulse-AI" target="_blank" rel="noopener noreferrer">GitHub repository &amp; README</a>
+</div>
+<div class="evidence-grid">
+<div class="panel">
+<h3>Power BI · Patient safety analytics</h3>
+<p class="desc">DAX measures and interactive filtering of exported synthetic case records.</p>
+<div class="evidence-stats"><div class="evidence-stat"><strong>500</strong><small>Total reports</small></div><div class="evidence-stat"><strong>100</strong><small>Source-reported serious</small></div><div class="evidence-stat"><strong>111</strong><small>Reports flagged for quality</small></div><div class="evidence-stat"><strong>22.2%</strong><small>Quality flag rate</small></div></div>
+<p>Report counts describe the synthetic dataset; they are not incidence rates or safety signals.</p>
+<div class="evidence-links"><a class="action" href="SafePulse_AI_Patient_Safety_Analytics_Full.pdf" target="_blank" rel="noopener noreferrer">View dashboard PDF</a></div>
+</div>
+<div class="panel">
+<h3>Power Automate · Safety case handoff</h3>
+<p class="desc">Manual trigger, two Boolean quality gates and conditional handoff drafts.</p>
+<a href="screenshots/power_automate_workflow.png" target="_blank" rel="noopener noreferrer"><img class="evidence-preview" src="screenshots/power_automate_workflow.png" alt="Power Automate workflow design with True and False branches" loading="lazy"></a>
+<div class="evidence-links"><a class="action secondary" href="screenshots/power_automate_approved.png" target="_blank" rel="noopener noreferrer">Approved output</a><a class="action secondary" href="screenshots/power_automate_blocked.png" target="_blank" rel="noopener noreferrer">Blocked output</a><a class="action secondary" href="screenshots/power_automate_run_history.png" target="_blank" rel="noopener noreferrer">Run history</a></div>
+</div>
+</div>
+<div class="evidence-grid">
+<div class="panel">
+<h3>Workflow test matrix</h3>
+<p class="desc">Four reported manual outputs matched the intended branches.</p>
+<div class="tablewrap evidence-table"><table><thead><tr><th>Test</th><th>Human review</th><th>Quality resolved</th><th>Reported output</th></tr></thead><tbody>
+<tr><td>TEST-001</td><td>Yes</td><td>Yes</td><td>Ready for team review</td></tr>
+<tr><td>TEST-002</td><td>Yes</td><td>No</td><td>Blocked</td></tr>
+<tr><td>TEST-003</td><td>No</td><td>Yes</td><td>Blocked*</td></tr>
+<tr><td>TEST-004</td><td>No</td><td>No</td><td>Blocked*</td></tr>
+</tbody></table></div>
+<p class="desc">*Input combinations for the last two runs require cross-checking against trigger details for independent verification. Outputs are draft messages; no notifications are sent.</p>
+<div class="evidence-links"><a class="action" href="https://github.com/katniss-chen/SafePulse-AI/blob/main/POWER_AUTOMATE_VALIDATION_REPORT.md" target="_blank" rel="noopener noreferrer">Read workflow validation report</a></div>
+</div>
+<div class="panel">
+<h3>AI &amp; Python validation</h3>
+<div class="evidence-stats"><div class="evidence-stat"><strong>8/8</strong><small>Python unit tests passed</small></div><div class="evidence-stat"><strong>9/10</strong><small>Claude scenarios fully passed</small></div><div class="evidence-stat"><strong>49/50</strong><small>AI checklist criteria met</small></div><div class="evidence-stat"><strong>4</strong><small>Versioned mock SOPs</small></div></div>
+<p>Claude was tested manually with evidence-grounded prompts; one scenario required refinement. The small checklist test is not an estimate of general AI accuracy.</p>
+<div class="evidence-links"><a class="action secondary" href="https://github.com/katniss-chen/SafePulse-AI/blob/main/AI_VALIDATION_REPORT.md" target="_blank" rel="noopener noreferrer">Read AI evaluation report</a><a class="action secondary" href="https://github.com/katniss-chen/SafePulse-AI/blob/main/scripts/test_data_validation.py" target="_blank" rel="noopener noreferrer">Python unit tests</a></div>
+</div>
+</div>
+<div class="notice"><strong>Implementation scope.</strong> Power BI, Power Automate and Claude are separately operated demonstrations. There is no live integration with the website, no clinical approval or automatic case closure, and no use of real patient information.</div>
+</section>
+<footer>SafePulse AI • Yi-Ting (Katniss) Chen • Independent portfolio project • Live AI inference and shared authenticated review are not implemented.</footer>
 </div>
 </main>
 <script>
